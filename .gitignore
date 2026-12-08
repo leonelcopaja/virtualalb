@@ -1,0 +1,8 @@
+/.env
+/.env.*
+!/.env.example
+/datos/
+/__pycache__/
+*.py[cod]
+/acceso-correo/laboratorio.conf
+/.git/

@@ -1,0 +1,15 @@
+name: laboratorios-universitarios
+services:
+  guacd:
+    image: guacamole/guacd:1.6.0
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    depends_on:
+      - guacd
+    environment:
+      GUACD_HOSTNAME: guacd
+      JSON_ENABLED: 'true'
+      JSON_SECRET_KEY: ${JSON_SECRET_KEY:?Ejecuta iniciar.ps1 para crear .env}
+      API_SESSION_TIMEOUT: '5'
+    ports:
+      - '127.0.0.1:8080:8080'
