@@ -1,0 +1,17 @@
+name: laboratorio-acceso-privado
+services:
+  red:
+    image: tailscale/tailscale:stable
+    entrypoint: ["tailscaled"]
+    command: ["--tun=userspace-networking", "--socket=/tmp/lab.sock", "--statedir=/var/lib/tailscale"]
+    volumes:
+      - identidad:/var/lib/tailscale
+  puerta:
+    image: nginx:stable-alpine
+    network_mode: service:red
+    depends_on:
+      - red
+    volumes:
+      - ./laboratorio.conf:/etc/nginx/conf.d/default.conf:ro
+volumes:
+  identidad:
