@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica · Laboratorios Virtuales Universitarios</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/practica.js" defer></script>
+</head>
+<body>
+  <header class="cabecera"><div class="ancho cabecera-contenido"><a class="marca" href="/">LV<span>·</span>U</a><div><strong>Laboratorios Virtuales</strong><small>Universitarios · aprende haciendo</small></div></div></header>
+  <main class="ancho practica-cuerpo">
+    <a class="enlace-volver" href="/">← Volver al catálogo</a>
+    <section class="panel">
+      <p class="etiqueta">Práctica interactiva</p>
+      <h1 id="titulo-practica">Cargando práctica…</h1>
+      <p id="objetivo-practica"></p>
+      <p id="error-practica" class="mensaje" role="alert" hidden></p>
+      <div id="actividad" hidden>
+        <div id="simulador" class="simulador"></div>
+        <div id="controles" class="herramientas"></div>
+        <p id="resultado" class="resultado" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

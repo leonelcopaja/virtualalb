@@ -1,6 +1,14 @@
 # Laboratorios Virtuales Universitarios
 
-Prototipo local para `Laboratorio01`. Windows ejecuta la plataforma, VirtualBox ejecuta Ubuntu y dos contenedores oficiales de Apache Guacamole entregan el escritorio en el navegador. La plataforma ocupa `127.0.0.1:5000`, Guacamole ocupa `127.0.0.1:8080` y el reenvío de VirtualBox usa `127.0.0.1:13389`. La base SQLite se crea en `datos/laboratorio.sqlite3` al configurar las dos cuentas.
+Plataforma local con un catálogo de prácticas web y el laboratorio Ubuntu `Laboratorio01`. Windows ejecuta la plataforma, VirtualBox ejecuta Ubuntu y dos contenedores oficiales de Apache Guacamole entregan el escritorio en el navegador. La plataforma ocupa `127.0.0.1:5000`, Guacamole ocupa `127.0.0.1:8080` y el reenvío de VirtualBox usa `127.0.0.1:13389`. La base SQLite se crea en `datos/laboratorio.sqlite3` al configurar las dos cuentas.
+
+## Catálogo y prácticas web
+
+Después de iniciar sesión se puede buscar y filtrar el catálogo por materia, nivel, duración y modalidad. Cada ficha muestra objetivo, requisitos y pasos. `catalogo.py` contiene los metadatos y `GET /api/catalogo` los entrega únicamente a cuentas autenticadas. No se modificó el esquema SQLite: `runtime.py` continúa controlando una sola reserva para `Laboratorio01`.
+
+Las prácticas **Algoritmos paso a paso**, **Consultas SQL guiadas** y **Rutas de una red** funcionan en el navegador sin reservar la máquina virtual. Algoritmos muestra una ordenación por burbuja; SQL es un cuestionario guiado con datos de ejemplo y no ejecuta consultas libres; Redes es una simulación conceptual y no envía paquetes reales. El recurso Jupyter aparece como **En preparación**: aún no se instala ni se ejecuta ningún contenedor de estudiantes.
+
+Para añadir contenedores en otra fase se necesitarán aislamiento por sesión, límites de CPU/memoria, caducidad y cierre automático, además de reservas por recurso. No se debe exponer el socket de Docker ni montar carpetas sensibles del host.
 
 ## Primera puesta en marcha
 

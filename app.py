@@ -13,8 +13,9 @@ from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request
+from catalogo import PRACTICAS
 
 from runtime import (DATA, ROOT, HOST, WEB_PORT, SCHEMA, OFF, LOCAL_HTTP, Lab, LabError,
                      configure_network, database, key_settings, rdp_ready,
@@ -28,6 +29,8 @@ STATIC = {
     '/': ('index.html', 'text/html; charset=utf-8'),
     '/estilos.css': ('estilos.css', 'text/css; charset=utf-8'),
     '/laboratorio.js': ('laboratorio.js', 'text/javascript; charset=utf-8'),
+    '/practica.html': ('practica.html', 'text/html; charset=utf-8'),
+    '/practica.js': ('practica.js', 'text/javascript; charset=utf-8'),
 }
 
 
@@ -118,16 +121,20 @@ class WebHandler(BaseHTTPRequestHandler):
         if not self.verify_host():
             self.send_json({'error': 'Abre la dirección local del proyecto.'}, 403)
             return
-        if self.path in STATIC:
-            name, mime = STATIC[self.path]
+        path = urlsplit(self.path).path
+        if path in STATIC:
+            name, mime = STATIC[path]
             self.respond(200, (ROOT / 'web' / name).read_bytes(), mime)
             return
-        if self.path != '/api/estado':
+        if path not in ('/api/estado', '/api/catalogo'):
             self.send_json({'error': HTTPStatus.NOT_FOUND.phrase}, 404)
             return
         account = self.account()
         if account is None:
             self.send_json({'error': 'Inicia sesión.'}, 401)
+            return
+        if path == '/api/catalogo':
+            self.send_json({'practicas': PRACTICAS})
             return
         result = self.server.lab.status(account)
         result.update(usuario=account['nombre'], rol=account['rol'], csrf=self.form_token(account))
