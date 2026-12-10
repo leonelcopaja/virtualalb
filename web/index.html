@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorios Virtuales Universitarios</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/laboratorio.js" defer></script>
+</head>
+<body>
+  <header><h1>Laboratorios Virtuales Universitarios</h1></header>
+  <main>
+    <p id="mensaje" role="alert" hidden></p>
+    <section id="entrada" hidden>
+      <h2>Inicia sesión</h2>
+      <form id="login" method="post" action="/api/entrar">
+        <label>Usuario <input name="usuario" autocomplete="username" required></label>
+        <label>Contraseña <input name="clave" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <button id="retry-public" type="button" hidden>Volver a comprobar el acceso por correo</button>
+    </section>
+    <section id="laboratorio" hidden>
+      <div class="usuario">
+        <span id="cuenta"></span>
+        <button id="salir" type="button" class="secundario" data-action="salir">Cerrar sesión</button>
+      </div>
+      <h2>Laboratorio de Programación</h2>
+      <dl>
+        <div><dt>Sistema operativo</dt><dd>Ubuntu Desktop 24.04 LTS</dd></div>
+        <div><dt>Memoria RAM</dt><dd>4 GB</dd></div>
+        <div><dt>Procesadores virtuales</dt><dd>4</dd></div>
+      </dl>
+      <div aria-live="polite">
+        <p>Estado <strong id="estado"></strong></p>
+        <p id="detalle"></p>
+      </div>
+      <div class="acciones">
+        <button id="iniciar" type="button" data-action="iniciar" disabled>Iniciar laboratorio</button>
+        <form method="post" action="/api/acceder" target="_blank" rel="noopener">
+          <input id="form-token" type="hidden" name="csrf">
+          <button id="acceder" type="submit" disabled>Acceder al laboratorio</button>
+        </form>
+        <button id="finalizar" type="button" class="secundario" data-action="finalizar" disabled>Finalizar sesión</button>
+      </div>
+      <p id="acceso-ayuda" hidden>El escritorio se abre en otra pestaña. En xrdp, selecciona Xorg e inicia sesión como estudiante. Guarda tu trabajo antes de finalizar la sesión.</p>
+    </section>
+    <section id="auditoria" hidden>
+      <h2>Sesiones recientes</h2>
+      <table>
+        <thead><tr><th>Usuario</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead>
+        <tbody id="sesiones"></tbody>
+      </table>
+      <p id="sin-sesiones">Aún no hay sesiones.</p>
+    </section>
+  </main>
+</body>
+</html>

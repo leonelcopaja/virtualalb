@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  color: #18252e;
+  background: #f4f7f8;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+header { background: #123548; color: #fff; padding: 1rem max(1rem, (100% - 48rem) / 2); }
+h1 { font-size: clamp(1.15rem, 3vw, 1.55rem); margin: 0; }
+h2 { font-size: 1.4rem; margin: 0 0 1rem; }
+main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+section { padding: 1.5rem; margin: 0 0 1rem; background: #fff; border: 1px solid #d4dee2; border-radius: .6rem; overflow-x: auto; }
+label { display: grid; gap: .3rem; }
+input { font: inherit; min-width: 0; padding: .55rem; border: 1px solid #637781; border-radius: .35rem; }
+#login { display: grid; gap: .9rem; max-width: 24rem; justify-items: stretch; }
+button { font: inherit; font-weight: 600; padding: .6rem .85rem; color: white; background: #084e68; border: 1px solid #084e68; border-radius: .35rem; cursor: pointer; }
+button.secundario { color: #084e68; background: white; }
+button:disabled { color: #4f6067; background: #e7ecee; border-color: #d5dfe3; cursor: default; }
+:focus-visible { outline: .18rem solid #00769b; outline-offset: .16rem; }
+.acciones, .usuario { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.usuario { justify-content: space-between; margin: 0 0 1.25rem; }
+dl { display: flex; flex-wrap: wrap; gap: .65rem 1.75rem; }
+dt { font-size: .86rem; color: #465c66; }
+dd { margin: .2rem 0; }
+th, td { padding: .45rem; text-align: left; border-bottom: 1px solid #d4dee2; }
+#mensaje { color: #842822; }
+#estado { text-transform: capitalize; margin-left: .3rem; }
+#estado[data-estado="disponible"] { color: #0a683b; }
+#estado[data-estado="error"] { color: #842822; }
